@@ -1,0 +1,48 @@
+# CDN-Only Local Development Proxy
+# Run with: caddy run --config proxy/Caddyfile
+
+{
+	# Use Caddy's internal CA for local TLS
+	local_certs
+}
+
+# Logging configuration
+(logging) {
+	log {
+		output file /Users/phil/Projects/cdn-only/proxy/logs/access.log {
+			roll_size 10mb
+			roll_keep 5
+		}
+		format json
+	}
+}
+
+# Core app - main application (direct access for debugging)
+core.local {
+	import logging
+	reverse_proxy localhost:4000
+}
+
+# Shield app - entry point / CDN cache layer
+shield.local {
+	import logging
+	reverse_proxy localhost:3000
+}
+
+# CDN domain - custom domain testing (subdomains route through shield)
+# e.g., test.cdn.local, hey.cdn.local, www.cdn.local
+cdn.local, *.cdn.local {
+	import logging
+	reverse_proxy localhost:3000
+}
+
+# =============================================================================
+# .here domains - Add custom domains below this line
+# These are managed by: pnpm add-domain / pnpm remove-domain / pnpm clear-domains
+# Each domain points to localhost:3000
+# =============================================================================
+
+computer.here {
+	import logging
+	reverse_proxy localhost:3000
+}

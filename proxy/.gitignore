@@ -1,0 +1,9 @@
+# Generated certificates (contain private keys)
+certs/
+
+# Log files
+logs/
+
+# Keep node_modules for turbo but ignore contents
+node_modules/*
+!node_modules/.gitkeep

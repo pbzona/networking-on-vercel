@@ -1,0 +1,5 @@
+[tools]
+node = "24"
+pnpm = "10.18.3"
+hostctl = "1.1.4"
+caddy = "2.9.1"

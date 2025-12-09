@@ -1,0 +1,68 @@
+{
+  "$schema": "https://openapi.vercel.sh/vercel.json",
+  "routes": [
+    {
+      "src": "/api/shield/(.*)",
+      "dest": "/api/$1"
+    },
+    {
+      "src": "/",
+      "has": [
+        {
+          "type": "host",
+          "value": "(?<host>.*)\\.[^\\.]+\\.[^\\.]+$"
+        }
+      ],
+      "dest": "https://core.local/s/$host",
+      "headers": {
+        "CDN-Cache-Control": "s-maxage=120, stale-while-revalidate=31556952"
+      }
+    },
+    {
+      "src": "/((?!_next|api).*)",
+      "has": [
+        {
+          "type": "host",
+          "value": "(?<host>.*)\\.[^\\.]+\\.[^\\.]+$"
+        }
+      ],
+      "dest": "https://core.local/s/$host/$1",
+      "headers": {
+        "CDN-Cache-Control": "s-maxage=120, stale-while-revalidate=31556952"
+      }
+    },
+    {
+      "src": "/",
+      "has": [
+        {
+          "type": "host",
+          "value": "(?<host>.+)"
+        }
+      ],
+      "dest": "https://core.local/s/$host",
+      "headers": {
+        "CDN-Cache-Control": "s-maxage=120, stale-while-revalidate=31556952"
+      }
+    },
+    {
+      "src": "/((?!_next|api).*)",
+      "has": [
+        {
+          "type": "host",
+          "value": "(?<host>.+)"
+        }
+      ],
+      "dest": "https://core.local/s/$host/$1",
+      "headers": {
+        "CDN-Cache-Control": "s-maxage=120, stale-while-revalidate=31556952"
+      }
+    },
+    {
+      "src": "/(.*)",
+      "dest": "https://core.local/$1",
+      "headers": {
+        "CDN-Cache-Control": "s-maxage=120, stale-while-revalidate=31556952"
+      }
+    }
+  ]
+}
